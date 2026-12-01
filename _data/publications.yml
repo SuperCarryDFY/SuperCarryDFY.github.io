@@ -1,40 +1,107 @@
 # Selected publications, in display order. Keep acceptance status explicit.
+# Supported optional fields per entry:
+#   badges:        list of { text, style } where style is "venue" | "role" | "default"
+#   paper_url / paper_label (default: "Paper")
+#   code_url / code_label (default: "Code")
+#   weights_url / weights_label (default: "Weights")
+#   server_url / server_label (default: "Online server")
+#   media_url / media_label (default: "Media")
+#   bibtex:        multiline BibTeX string
+
 - title: "Programmable design of functional proteins from natural language."
   project: "Pinal"
   authors: '**Fengyuan Dai**\*, Shiyang You\*, et al.'
   venue: "Nature"
   year: 2026
+  badges:
+    - text: "Nature 2026"
+      style: "venue"
+    - text: "First Author"
+      style: "role"
   paper_label: "Paper"
   paper_url: "https://www.nature.com/articles/s41586-026-11205-z"
+  code_url: "https://github.com/westlake-repl/Denovo-Pinal"
+  weights_url: "https://huggingface.co/westlake-repl/Pinal"
   server_url: "http://www.denovo-pinal.com/"
+  media_label: "Nature News"
+  media_url: "https://www.nature.com/articles/d41586-025-01586-y"
   summary: "Pinal is a 16-billion-parameter generative model pretrained on 1.7 billion protein–text pairs for designing proteins from natural language. Experiments confirmed the intended functions across four design tasks, including fluorescence and enzyme catalysis, without iterative experimental optimization."
+  bibtex: |
+    @article{dai2026pinal,
+      title={Programmable design of functional proteins from natural language},
+      author={Dai, Fengyuan and You, Shiyang and others},
+      journal={Nature},
+      year={2026},
+      doi={10.1038/s41586-026-11205-z}
+    }
 
 - title: "DOMINO: Learning Domain Co-occurrence for Multidomain Protein Design."
   project: "DOMINO"
   authors: '**Fengyuan Dai**\*, Jin Su\*, Qingsong Tan, Huijiao Yang, Xibin Zhou, Fajie Yuan.'
   venue: "bioRxiv"
   year: 2026
+  badges:
+    - text: "bioRxiv 2026"
+      style: "default"
+    - text: "First Author"
+      style: "role"
   paper_label: "Preprint"
   paper_url: "https://doi.org/10.64898/2026.05.01.721929"
+  code_url: "https://github.com/westlake-repl/DOMINO"
+  weights_url: "https://huggingface.co/westlake-repl/DOMINO"
   server_url: "http://www.protein-domino.com/"
   summary: "DOMINO learns domain co-occurrence patterns in natural proteins and uses these patterns to guide domain recombination for multidomain protein design."
+  bibtex: |
+    @article{dai2026domino,
+      title={DOMINO: Learning Domain Co-occurrence for Multidomain Protein Design},
+      author={Dai, Fengyuan and Su, Jin and Tan, Qingsong and Yang, Huijiao and Zhou, Xibin and Yuan, Fajie},
+      journal={bioRxiv},
+      year={2026},
+      doi={10.64898/2026.05.01.721929}
+    }
 
 - title: "Democratizing protein language model training, sharing and collaboration."
   project: "SaprotHub"
   authors: 'Jin Su, Zhikai Li, Tianli Tao, Chenchen Han, Yan He, **Fengyuan Dai**, et al.'
   venue: "Nature Biotechnology"
   year: 2025
+  badges:
+    - text: "Nature Biotechnology 2025"
+      style: "venue"
   paper_label: "Paper"
   paper_url: "https://doi.org/10.1038/s41587-025-02859-7"
+  code_url: "https://github.com/westlake-repl/SaprotHub"
+  weights_url: "https://huggingface.co/westlake-repl/SaProt_1.3B_AF2"
   server_url: "https://colab.research.google.com/github/westlake-repl/SaprotHub/blob/main/colab/SaprotHub_v2.ipynb"
   summary: "SaprotHub enables protein language model training, prediction, and sharing without coding through a collaborative Google Colab platform. I trained the 1.3-billion-parameter SaProt model for this work."
+  bibtex: |
+    @article{su2025saprothub,
+      title={Democratizing protein language model training, sharing and collaboration},
+      author={Su, Jin and Li, Zhikai and Tao, Tianli and Han, Chenchen and He, Yan and Dai, Fengyuan and others},
+      journal={Nature Biotechnology},
+      year={2025},
+      doi={10.1038/s41587-025-02859-7}
+    }
 
 - title: "Decoding the Molecular Language of Proteins with Evolla."
   project: "Evolla"
   authors: 'Xibin Zhou\*, Chenchen Han\*, …, **Fengyuan Dai**, et al.'
   venue: "bioRxiv"
   year: 2025
+  badges:
+    - text: "bioRxiv 2025"
+      style: "default"
   paper_label: "Preprint"
   paper_url: "https://doi.org/10.1101/2025.01.05.630192"
+  code_url: "https://github.com/westlake-repl/Evolla"
+  weights_url: "https://huggingface.co/westlake-repl/Evolla-10B-hf"
   server_url: "http://www.chat-protein.com/"
   summary: "Evolla is an interactive protein-language model trained on 546 million protein–text pairs and refined through direct preference optimization. It supports natural-language queries about protein function, with zero-shot performance comparable to state-of-the-art supervised prediction."
+  bibtex: |
+    @article{zhou2025evolla,
+      title={Decoding the Molecular Language of Proteins with Evolla},
+      author={Zhou, Xibin and Han, Chenchen and others},
+      journal={bioRxiv},
+      year={2025},
+      doi={10.1101/2025.01.05.630192}
+    }

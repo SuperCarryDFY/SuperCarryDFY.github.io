@@ -1,4 +1,33 @@
 /* Keep the Academic Pages typography and sidebar; give research entries room. */
+.news-list {
+  list-style: none;
+  margin: 0 0 1em;
+  padding-left: 0;
+
+  .news-list__item {
+    display: flex;
+    align-items: baseline;
+    gap: 1em;
+    margin-bottom: 0;
+    padding: 0.35em 0;
+  }
+
+  .news-list__date {
+    flex: 0 0 5.5em;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: $gray;
+    white-space: nowrap;
+  }
+
+  .news-list__content {
+    flex: 1;
+    min-width: 0;
+
+    p { margin: 0; }
+  }
+}
+
 .publications {
   .publication {
     padding: 1.25em 0;
@@ -7,7 +36,7 @@
     &:last-child { border-bottom: 0; }
 
     h3 {
-      margin: 0 0 0.5em;
+      margin: 0 0 0.45em;
       font-size: 1.05em;
       line-height: 1.5;
     }
@@ -15,10 +44,147 @@
     p { margin: 0 0 0.5em; }
 
     .publication__authors p,
-    .publication__venue,
-    .publication__links { font-size: 0.9em; }
+    .publication__venue { font-size: 0.9em; }
 
-    .publication__summary { font-size: 0.95em; }
+    .publication__summary {
+      font-size: 0.95em;
+      margin-bottom: 0.65em;
+    }
+  }
+}
+
+.publication__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0.15em 0 0.6em;
+}
+
+.pub-badge {
+  display: inline-block;
+  padding: 0.15em 0.55em;
+  border-radius: 3px;
+  font-size: 0.78em;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+
+  &--venue {
+    background-color: #1f4e79;
+    color: #fff;
+  }
+
+  &--role {
+    background-color: #fdf2e9;
+    color: #9c4a1a;
+    border: 1px solid #f0cba8;
+  }
+
+  &--default {
+    background-color: $lighter-gray;
+    color: $darker-gray;
+  }
+}
+
+.publication__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 0.5em;
+
+  a.pub-link,
+  button.pub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.22em 0.62em;
+    border: 1px solid mix($border-color, $gray, 65%);
+    border-radius: $border-radius;
+    background-color: #fff;
+    color: $darker-gray;
+    font-family: $sans-serif;
+    font-size: 0.82em;
+    font-weight: 500;
+    line-height: 1.45;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+    i {
+      font-size: 0.92em;
+      opacity: 0.85;
+    }
+
+    &:hover,
+    &:focus,
+    &.is-active {
+      border-color: $info-color;
+      color: mix(#000, $info-color, 25%);
+      background-color: mix(#fff, $info-color, 92%);
+      text-decoration: none;
+    }
+  }
+}
+
+.publication__bibtex {
+  position: relative;
+  margin-top: 0.65em;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background-color: $code-background-color;
+
+  pre {
+    margin: 0;
+    padding: 0.85em 4.8em 0.85em 0.95em;
+    overflow-x: auto;
+    background: transparent;
+    border: 0;
+    font-family: $monospace;
+    font-size: 0.78em;
+    line-height: 1.5;
+    color: $darker-gray;
+  }
+
+  code {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    font-size: inherit;
+    white-space: pre;
+  }
+}
+
+.publication__bibtex-copy {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.2em 0.55em;
+  border: 1px solid mix($border-color, $gray, 65%);
+  border-radius: $border-radius;
+  background-color: #fff;
+  color: $darker-gray;
+  font-family: $sans-serif;
+  font-size: 0.75em;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+  &:hover,
+  &:focus {
+    border-color: $info-color;
+    color: mix(#000, $info-color, 25%);
+  }
+
+  &.is-copied {
+    border-color: $success-color;
+    color: mix(#000, $success-color, 35%);
+    background-color: mix(#fff, $success-color, 90%);
   }
 }
 
@@ -26,7 +192,5 @@
   font-size: 0.85em !important;
   color: $gray;
 }
-
-.publication__links a { white-space: nowrap; }
 
 .page__content a { overflow-wrap: break-word; }

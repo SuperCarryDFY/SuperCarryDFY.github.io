@@ -1,12 +1,59 @@
 <p class="publication-note">* Equal contribution. Selected publications are listed below; see <a href="{{ site.author.googlescholar }}">Google Scholar</a> for more.</p>
 <div class="publications">
   {% for publication in site.data.publications %}
-  <article class="publication" aria-labelledby="publication-{{ publication.project | slugify }}">
-    <h3 id="publication-{{ publication.project | slugify }}"><a href="{{ publication.paper_url }}">{{ publication.title | escape }}</a></h3>
+  {% assign pub_slug = publication.project | slugify %}
+  <article class="publication" aria-labelledby="publication-{{ pub_slug }}">
+    <h3 id="publication-{{ pub_slug }}">
+      {% if publication.paper_url %}
+        <a href="{{ publication.paper_url }}">{{ publication.title | escape }}</a>
+      {% else %}
+        {{ publication.title | escape }}
+      {% endif %}
+    </h3>
     <div class="publication__authors">{{ publication.authors | markdownify }}</div>
+
+    {% if publication.badges and publication.badges.size > 0 %}
+    <div class="publication__badges">
+      {% for badge in publication.badges %}
+        <span class="pub-badge pub-badge--{{ badge.style | default: 'default' | escape }}">{{ badge.text | escape }}</span>
+      {% endfor %}
+      {% if publication.status %}
+        <span class="pub-badge pub-badge--default">{{ publication.status | escape }}</span>
+      {% endif %}
+    </div>
+    {% else %}
     <p class="publication__venue"><em>{{ publication.venue }}</em>, {{ publication.year }}{% if publication.status %} <strong>({{ publication.status }})</strong>{% endif %}</p>
+    {% endif %}
+
     <p class="publication__summary">{{ publication.summary | escape }}</p>
-    <p class="publication__links"><a href="{{ publication.paper_url }}">{{ publication.paper_label }}</a> · <a href="{{ publication.server_url }}">Online server</a></p>
+
+    <div class="publication__links">
+      {% if publication.paper_url %}
+        <a class="pub-link" href="{{ publication.paper_url }}"><i class="fas fa-file-alt" aria-hidden="true"></i> {{ publication.paper_label | default: "Paper" | escape }}</a>
+      {% endif %}
+      {% if publication.code_url %}
+        <a class="pub-link" href="{{ publication.code_url }}"><i class="fab fa-github" aria-hidden="true"></i> {{ publication.code_label | default: "Code" | escape }}</a>
+      {% endif %}
+      {% if publication.weights_url %}
+        <a class="pub-link" href="{{ publication.weights_url }}"><i class="fas fa-cube" aria-hidden="true"></i> {{ publication.weights_label | default: "Weights" | escape }}</a>
+      {% endif %}
+      {% if publication.server_url %}
+        <a class="pub-link" href="{{ publication.server_url }}"><i class="fas fa-globe" aria-hidden="true"></i> {{ publication.server_label | default: "Online server" | escape }}</a>
+      {% endif %}
+      {% if publication.media_url %}
+        <a class="pub-link" href="{{ publication.media_url }}"><i class="fas fa-newspaper" aria-hidden="true"></i> {{ publication.media_label | default: "Media" | escape }}</a>
+      {% endif %}
+      {% if publication.bibtex %}
+        <button type="button" class="pub-link pub-link--bibtex" aria-expanded="false" aria-controls="bibtex-{{ pub_slug }}"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
+      {% endif %}
+    </div>
+
+    {% if publication.bibtex %}
+    <div id="bibtex-{{ pub_slug }}" class="publication__bibtex" hidden>
+      <button type="button" class="publication__bibtex-copy" aria-label="Copy BibTeX"><i class="fas fa-copy" aria-hidden="true"></i> <span>Copy</span></button>
+      <pre><code>{{ publication.bibtex | strip | escape }}</code></pre>
+    </div>
+    {% endif %}
   </article>
   {% endfor %}
 </div>

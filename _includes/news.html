@@ -1,0 +1,8 @@
+<ul class="news-list">
+  {% for item in site.data.news %}
+  <li class="news-list__item">
+    <span class="news-list__date">{{ item.date | escape }}</span>
+    <div class="news-list__content">{{ item.content | markdownify }}</div>
+  </li>
+  {% endfor %}
+</ul>

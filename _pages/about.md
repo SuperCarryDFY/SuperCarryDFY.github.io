@@ -14,6 +14,10 @@ I develop **generative models for functional protein design**. My research combi
 
 As a first author, I developed **Pinal** for text-guided protein design (published in *Nature*) and **DOMINO** for multidomain protein design guided by learned domain co-occurrence patterns. I also contribute to protein model infrastructure and interactive protein function understanding through **SaprotHub** and **Evolla**.
 
+## News
+
+{% include news.html %}
+
 ## Selected publications
 
 {% include selected-publications.html %}
