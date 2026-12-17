@@ -86,13 +86,58 @@
   }
 }
 
-.publication__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45em;
-  margin-top: 0.5em;
+.talks-list {
+  list-style: none;
+  margin: 0 0 1em;
+  padding-left: 0;
 
+  .talks-list__item {
+    display: flex;
+    align-items: baseline;
+    gap: 1em;
+    margin-bottom: 0;
+    padding: 0.45em 0;
+  }
+
+  .talks-list__date {
+    flex: 0 0 5.5em;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: $gray;
+    white-space: nowrap;
+  }
+
+  .talks-list__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .talks-list__title {
+    margin-bottom: 0.2em;
+  }
+
+  .talks-list__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em 0.75em;
+    color: $darker-gray;
+
+    > span:first-child {
+      font-size: 0.9em;
+    }
+  }
+
+  .talks-list__links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45em;
+  }
+}
+
+.publication__links,
+.talks-list__links {
   a.pub-link,
   button.pub-link {
     display: inline-flex;
@@ -126,6 +171,14 @@
       text-decoration: none;
     }
   }
+}
+
+.publication__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 0.5em;
 }
 
 .publication__bibtex {

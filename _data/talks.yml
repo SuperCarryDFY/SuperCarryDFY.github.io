@@ -1,0 +1,8 @@
+# Invited talks, in reverse chronological order.
+# Supported optional fields per entry:
+#   title, venue, date, location, video_url, video_label (default: "Video"), slides_url
+- title: "Programmable Design of Functional Proteins from Natural Language (Pinal)"
+  venue: "AI4Protein Seminar #20"
+  date: "Nov. 2026"
+  video_label: "Video (Bilibili)"
+  video_url: "https://www.bilibili.com/video/BV16ZsV6ME55/"

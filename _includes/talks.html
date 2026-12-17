@@ -1,0 +1,23 @@
+<ul class="talks-list">
+  {% for talk in site.data.talks %}
+  <li class="talks-list__item">
+    <span class="talks-list__date">{{ talk.date | escape }}</span>
+    <div class="talks-list__content">
+      <div class="talks-list__title"><strong>{{ talk.title | escape }}</strong></div>
+      <div class="talks-list__meta">
+        <span><em>{{ talk.venue | escape }}</em>{% if talk.location %} · {{ talk.location | escape }}{% endif %}</span>
+        {% if talk.video_url or talk.slides_url %}
+        <span class="talks-list__links">
+          {% if talk.video_url %}
+            <a class="pub-link" href="{{ talk.video_url }}"><i class="fas fa-play-circle" aria-hidden="true"></i> {{ talk.video_label | default: "Video" | escape }}</a>
+          {% endif %}
+          {% if talk.slides_url %}
+            <a class="pub-link" href="{{ talk.slides_url }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Slides</a>
+          {% endif %}
+        </span>
+        {% endif %}
+      </div>
+    </div>
+  </li>
+  {% endfor %}
+</ul>

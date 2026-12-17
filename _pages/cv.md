@@ -24,6 +24,10 @@ I am a joint Ph.D. student in Computer Science at Zhejiang University and Westla
 
 {% include selected-publications.html %}
 
+## Invited talks
+
+{% include talks.html %}
+
 ## Awards
 
 {% include awards.html %}

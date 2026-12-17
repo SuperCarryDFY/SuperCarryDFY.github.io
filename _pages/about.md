@@ -22,6 +22,10 @@ As a first author, I developed **Pinal** for text-guided protein design (publish
 
 {% include selected-publications.html %}
 
+## Invited talks
+
+{% include talks.html %}
+
 ## Education
 
 {% include education.html %}
