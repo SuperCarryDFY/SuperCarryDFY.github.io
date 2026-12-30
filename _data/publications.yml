@@ -2,6 +2,7 @@
 # Supported optional fields per entry:
 #   badges:        list of { text, style } where style is "venue" | "role" | "default"
 #   paper_url / paper_label (default: "Paper")
+#   free_url / free_label (default: "Free Access")
 #   code_url / code_label (default: "Code")
 #   weights_url / weights_label (default: "Weights")
 #   server_url / server_label (default: "Online server")
@@ -33,6 +34,34 @@
       journal={Nature},
       year={2026},
       doi={10.1038/s41586-026-11205-z}
+    }
+
+- title: "Recent developments in protein language model training."
+  project: "COSB-pLM-Review"
+  authors: '**Fengyuan Dai**, Fajie Yuan.'
+  venue: "Current Opinion in Structural Biology"
+  year: 2027
+  badges:
+    - text: "Current Opinion in Structural Biology 2027"
+      style: "venue"
+    - text: "First Author"
+      style: "role"
+    - text: "Invited Review"
+      style: "default"
+  paper_label: "Paper"
+  paper_url: "https://doi.org/10.1016/j.sbi.2026.103452"
+  free_label: "Free Access (until Feb 17, 2027)"
+  free_url: "https://authors.elsevier.com/c/1oMPd,LqArbfEe"
+  summary: "Invited review in Current Opinion in Structural Biology surveying recent developments in protein language model training."
+  bibtex: |
+    @article{dai2027recent,
+      title={Recent developments in protein language model training},
+      author={Dai, Fengyuan and Yuan, Fajie},
+      journal={Current Opinion in Structural Biology},
+      volume={103},
+      pages={103452},
+      year={2027},
+      doi={10.1016/j.sbi.2026.103452}
     }
 
 - title: "DOMINO: Learning Domain Co-occurrence for Multidomain Protein Design."

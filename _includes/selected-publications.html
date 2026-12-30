@@ -31,6 +31,9 @@
       {% if publication.paper_url %}
         <a class="pub-link" href="{{ publication.paper_url }}"><i class="fas fa-file-alt" aria-hidden="true"></i> {{ publication.paper_label | default: "Paper" | escape }}</a>
       {% endif %}
+      {% if publication.free_url %}
+        <a class="pub-link" href="{{ publication.free_url }}"><i class="fas fa-unlock-alt" aria-hidden="true"></i> {{ publication.free_label | default: "Free Access" | escape }}</a>
+      {% endif %}
       {% if publication.code_url %}
         <a class="pub-link" href="{{ publication.code_url }}"><i class="fab fa-github" aria-hidden="true"></i> {{ publication.code_label | default: "Code" | escape }}</a>
       {% endif %}
